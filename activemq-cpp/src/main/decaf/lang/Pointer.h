@@ -300,6 +300,26 @@ namespace lang {
             return !(this->value == right.get());
         }
 
+        template<typename T1, typename R1>
+        bool operator<(const Pointer<T1, R1>& right) const {
+            return std::less<const void*>()(this->value, right.get());
+        }
+
+        template<typename T1, typename R1>
+        bool operator<=(const Pointer<T1, R1>& right) const {
+            return !std::less<const void*>()(right.get(), this->value);
+        }
+
+        template<typename T1, typename R1>
+        bool operator>(const Pointer<T1, R1>& right) const {
+            return std::less<const void*>()(right.get(), this->value);
+        }
+
+        template<typename T1, typename R1>
+        bool operator>=(const Pointer<T1, R1>& right) const {
+            return !std::less<const void*>()(this->value, right.get());
+        }
+
         template<typename T1>
         Pointer<T1, CounterType> dynamicCast() const {
             return Pointer<T1, CounterType> (*this, DYNAMIC_CAST_TOKEN());
