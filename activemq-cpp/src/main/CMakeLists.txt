@@ -1665,7 +1665,7 @@ target_link_libraries(${lib_name} PUBLIC ${APR_LIBRARIES} ${OPENSSL_LIBRARIES})
 target_include_directories(${lib_name} PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
   $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/${lib_name}>
   )
-if(TARGET opensssl::crypto)
+if(TARGET openssl::crypto)
   get_target_property(defs openssl::crypto INTERFACE_COMPILE_DEFINITIONS)
   if(defs)
     string(REPLACE "OPENSSL_API_COMPAT=0x10100000L" "OPENSSL_API_COMPAT=0x00908000L" newDefs "${defs}")
